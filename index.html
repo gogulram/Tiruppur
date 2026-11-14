@@ -1,0 +1,1377 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tiruppur: 100 Years of Transformation (1926 → 2026)</title>
+<style>
+  :root {
+    --bg: #f7f3eb;
+    --surface: #fffdf8;
+    --surface-muted: #efe8da;
+    --border: rgba(44, 34, 24, 0.14);
+    --text: #1f1a14;
+    --text-muted: #65594b;
+    --accent: #c85a17;
+    --accent-2: #15803d;
+    --pill-bg: #ebe2d3;
+    --shadow: 0 18px 42px -16px rgba(31, 26, 20, 0.18);
+  }
+
+  body.night-mode {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-muted: #1b2640;
+    --border: rgba(226, 232, 240, 0.14);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-2: #10b981;
+    --pill-bg: #182238;
+    --shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.55s ease, color 0.45s ease;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 3.3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 650px;
+    margin-top: 4px;
+  }
+
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: transform 0.16s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .audio-btn:hover { transform: translateY(-1px); }
+  .audio-btn:active { transform: scale(0.97); }
+  .audio-btn.active {
+    border-color: var(--accent-2);
+    background: rgba(16, 185, 129, 0.12);
+  }
+
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9ca3af;
+    transition: background 0.3s;
+  }
+  .audio-btn.active .pulse-dot {
+    background: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* Hero Interactive Stage */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+  }
+
+  .viewport-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7.2;
+    min-height: 250px;
+    max-height: 430px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #87ceeb;
+    cursor: ew-resize;
+    user-select: none;
+  }
+
+  canvas#scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .hud-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .era-pill {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .era-year {
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: #fbbf24;
+    line-height: 1.1;
+  }
+
+  .era-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .metric-pill {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+    text-align: right;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+  }
+
+  .metric-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #34d399;
+  }
+
+  /* Tactile Hanabi-Inspired Time Switch */
+  .switch-section {
+    margin-top: 16px;
+    padding: 6px 4px 2px;
+  }
+
+  .switch-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding: 0 6px;
+  }
+
+  .switch-track {
+    position: relative;
+    height: 64px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    transition: background-color 0.45s ease;
+  }
+
+  .switch-fill {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 52px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d97706 0%, #10b981 55%, #3b82f6 100%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .track-ticks {
+    position: absolute;
+    inset: 0 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    opacity: 0.78;
+  }
+
+  .tick-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .switch-knob {
+    position: relative;
+    z-index: 3;
+    width: 68px;
+    height: 50px;
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(241,245,249,0.72));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,0.95);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.24),
+      inset 0 2px 3px rgba(255, 255, 255, 0.9),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    cursor: grab;
+    will-change: transform;
+  }
+
+  .switch-knob:active { cursor: grabbing; }
+
+  .knob-grip {
+    display: flex;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .knob-grip span {
+    width: 2px;
+    height: 7px;
+    border-radius: 2px;
+    background: rgba(15, 23, 42, 0.35);
+  }
+
+  /* Milestone Buttons */
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .milestones-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .milestones-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ms-btn {
+    text-align: left;
+    padding: 12px 13px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .ms-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .ms-btn.active {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.35);
+  }
+
+  .ms-yr {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ms-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .ms-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  /* Infographic Sections */
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 34px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 8px 24px -14px rgba(0,0,0,0.15);
+    transition: background-color 0.45s ease, border-color 0.45s ease;
+  }
+
+  .stat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .stat-then {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--surface-muted);
+    font-size: 12.5px;
+  }
+
+  .stat-then span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #b45309;
+    text-transform: uppercase;
+  }
+
+  .stat-arrow {
+    text-align: center;
+    font-size: 13px;
+    color: var(--accent);
+    margin: 4px 0;
+    font-weight: 800;
+  }
+
+  .stat-now {
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .stat-now span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent-2);
+    text-transform: uppercase;
+  }
+
+  /* Deep Story Cards */
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .story-grid { grid-template-columns: 1fr; }
+  }
+
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: background-color 0.45s ease, border-color 0.45s ease;
+  }
+
+  .story-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .story-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .story-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="brand-badge">
+        <span>🧵 Kongu Heritage → Dollar City</span>
+      </div>
+      <h1>Tiruppur: 100 Years of Transformation</h1>
+      <p class="subtitle">Drag the tactile time-switch across a century (1926 → 2026) to watch and hear how a quiet Noyyal River cotton market became India's Knitwear Capital.</p>
+    </div>
+    <button id="audioToggle" class="audio-btn" type="button" aria-pressed="false">
+      <span class="pulse-dot"></span>
+      <span id="audioLabel">Enable Soundscape</span>
+    </button>
+  </header>
+
+  <!-- Main Interactive Pixel-Art Time Stage -->
+  <section class="stage-card" aria-label="Interactive Century Timeline">
+    <div class="viewport-wrap" id="viewportWrap">
+      <canvas id="scene"></canvas>
+      <div class="hud-overlay">
+        <div class="era-pill">
+          <div class="era-year" id="hudYear">1926</div>
+          <div class="era-name" id="hudEra">Agrarian Cotton Town</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-label" id="hudMetricLabel">Key Economic Driver</div>
+          <div class="metric-val" id="hudMetricVal">Raw Cotton & 1921 Market</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactile Capsule Slider -->
+    <div class="switch-section">
+      <div class="switch-labels">
+        <span>← Drag, Click, or Use ← / → Arrow Keys</span>
+        <span id="hudProgress">0% Century Progress</span>
+      </div>
+      <div class="switch-track" id="switchTrack" role="slider" tabindex="0" aria-valuemin="1926" aria-valuemax="2026" aria-valuenow="1926" aria-label="Tiruppur Century Timeline Slider">
+        <div class="switch-fill" id="switchFill"></div>
+        <div class="track-ticks">
+          <div class="tick"><span class="tick-dot"></span><span>1926</span></div>
+          <div class="tick"><span class="tick-dot"></span><span>1950</span></div>
+          <div class="tick"><span class="tick-dot"></span><span>1976</span></div>
+          <div class="tick"><span class="tick-dot"></span><span>2008</span></div>
+          <div class="tick"><span class="tick-dot"></span><span>2026</span></div>
+        </div>
+        <div class="switch-knob" id="switchKnob">
+          <span id="knobYear">1926</span>
+          <div class="knob-grip"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Interactive Era Jump Cards -->
+    <div class="milestones-grid" id="milestonesGrid">
+      <button class="ms-btn active" data-t="0.00" type="button">
+        <div class="ms-yr">1921 – 1929</div>
+        <div class="ms-title">Agrarian Cotton Town</div>
+        <div class="ms-desc">Black-soil cotton farms, 1921 Cotton Market & Jammanai Gandhi Bridge.</div>
+      </button>
+      <button class="ms-btn" data-t="0.14" type="button">
+        <div class="ms-yr">1932 – 1937</div>
+        <div class="ms-title">Kumaran & First Hosiery</div>
+        <div class="ms-desc">Freedom struggle pride & Baby Knitting Industries (1937) white banians.</div>
+      </button>
+      <button class="ms-btn" data-t="0.56" type="button">
+        <div class="ms-yr">1970s – 1980s</div>
+        <div class="ms-title">T-Shirt & Export Boom</div>
+        <div class="ms-desc">Dyed coloured T-shirts, European buyers & decentralised family units.</div>
+      </button>
+      <button class="ms-btn" data-t="0.83" type="button">
+        <div class="ms-yr">2008 – 2011</div>
+        <div class="ms-title">District HQ & ZLD Turn</div>
+        <div class="ms-desc">Municipal Corporation, Tiruppur District (2009) & 95%+ water recycling.</div>
+      </button>
+      <button class="ms-btn" data-t="1.00" type="button">
+        <div class="ms-yr">2026 Today</div>
+        <div class="ms-title">Smart City & Dollar City</div>
+        <div class="ms-desc">~₹46,000 Cr exports, 1M+ workers, Smart City ICCC & Noyyal riverfront.</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Quick Visual Comparison Strip -->
+  <h2 class="section-title">📊 100 Years at a Glance: 1926 vs. 2026</h2>
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-tag">Civic Status</div>
+      <div class="stat-then"><span>100 Years Ago</span>Third-Grade Town Municipality (1917) in Coimbatore District</div>
+      <div class="stat-arrow">↓</div>
+      <div class="stat-now"><span>Today (2026)</span>60-Ward Municipal Corporation & District Headquarters</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-tag">Annual Trade & Output</div>
+      <div class="stat-then"><span>100 Years Ago</span>Local Raw Cotton Ginning & 1921 Cotton Market Trade</div>
+      <div class="stat-arrow">↓</div>
+      <div class="stat-now"><span>Today (2026)</span>~₹46,000 Cr Exports + ₹8,000+ Cr Domestic Market</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-tag">Workforce & Cluster</div>
+      <div class="stat-then"><span>100 Years Ago</span>Agrarian Thottam Farmers & Local Ginning Hands</div>
+      <div class="stat-arrow">↓</div>
+      <div class="stat-now"><span>Today (2026)</span>1+ Million Workers across ~20,000 MSME Units</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-tag">Water & Sustainability</div>
+      <div class="stat-then"><span>100 Years Ago</span>Well Irrigation & Early 1923 Kovilvazhi Water Scheme</div>
+      <div class="stat-arrow">↓</div>
+      <div class="stat-now"><span>Today (2026)</span>World's Largest ZLD Cluster (130 MLD, 95%+ Recycled)</div>
+    </div>
+  </section>
+
+  <!-- Visual Historical Pillars -->
+  <h2 class="section-title">🏛️ How Tiruppur Reinvented Itself</h2>
+  <section class="story-grid">
+    <article class="story-card">
+      <div class="story-icon">🌾</div>
+      <div>
+        <h3>1. From Black-Soil Cotton to Hosiery (1921–1937)</h3>
+        <p>Surrounded by fertile black cotton soil in the Kongu heartland, Tiruppur began as a raw cotton trading post. After Tiruppur Kumaran's 1932 sacrifice ignited nationalist khadi pride, Gulam Kadar launched <strong>Baby Knitting Industries in 1937</strong>—sparking a cottage hosiery wave prized for bright white banians.</p>
+      </div>
+    </article>
+
+    <article class="story-card">
+      <div class="story-icon">👕</div>
+      <div>
+        <h3>2. The Export T-Shirt Revolution (1970s–1980s)</h3>
+        <p>Agrarian families reinvested farm savings into knitting, bleaching, printing, and stitching workshops. Collaborations with Italian and European buyers shifted Tiruppur from plain white innerwear to vibrant, fashion-forward T-shirts—earning the nickname <strong>"Dollar City."</strong></p>
+      </div>
+    </article>
+
+    <article class="story-card">
+      <div class="story-icon">💧</div>
+      <div>
+        <h3>3. Zero Liquid Discharge (ZLD) Green Miracle</h3>
+        <p>Following Noyyal River pollution challenges and a 2011 court mandate, ~360 dyeing units pioneered industrial-scale <strong>Zero Liquid Discharge</strong>. Using reverse osmosis and evaporators, Tiruppur treats 130 million litres daily and recycles over 95% of its water.</p>
+      </div>
+    </article>
+
+    <article class="story-card">
+      <div class="story-icon">🌆</div>
+      <div>
+        <h3>4. Smart City & Global Apparel Powerhouse (2026)</h3>
+        <p>Contributing <strong>55%–60% of India's knitwear exports</strong>, Tiruppur now features Smart City command centres, redeveloped bus terminals, Noyyal riverfront parks, worker hostels, and clean wind energy—marching toward a ₹1 lakh crore export vision.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    Interactive Visual History & Synthesized Soundscape • Tiruppur Centenary Experience (1926 – 2026)
+  </footer>
+</div>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. STATE & SPRING PHYSICS TIMELINE CONTROLLER
+  // =========================================================================
+  let targetT = 0.0;     // 0.0 (1926) -> 1.0 (2026)
+  let currentT = 0.0;    // Spring-smoothed timeline value
+  let velocityT = 0.0;
+  let isDragging = false;
+  let lastDetentBucket = 0;
+
+  const track = document.getElementById('switchTrack');
+  const knob = document.getElementById('switchKnob');
+  const fill = document.getElementById('switchFill');
+  const knobYearEl = document.getElementById('knobYear');
+  const hudYearEl = document.getElementById('hudYear');
+  const hudEraEl = document.getElementById('hudEra');
+  const hudMetricLabel = document.getElementById('hudMetricLabel');
+  const hudMetricVal = document.getElementById('hudMetricVal');
+  const hudProgress = document.getElementById('hudProgress');
+  const milestoneBtns = Array.from(document.querySelectorAll('.ms-btn'));
+  const viewportWrap = document.getElementById('viewportWrap');
+
+  const ERAS = [
+    { maxT: 0.12, title: "Agrarian Cotton Town", label: "Core Economy", val: "Raw Cotton & 1921 Cotton Market" },
+    { maxT: 0.38, title: "Kumaran & First Knitting Mills", label: "Milestone", val: "1932 Freedom March & 1937 Banians" },
+    { maxT: 0.74, title: "The T-Shirt & Export Boom", label: "Global Shift", val: "Dyed Knitwear Exports to Europe & US" },
+    { maxT: 0.90, title: "District HQ & ZLD Green Turn", label: "Sustainability", val: "2009 District & 95%+ Water Recycled" },
+    { maxT: 1.01, title: "Smart City & Dollar City", label: "2026 Output", val: "~₹46,000 Cr Exports • 1M+ Workers" }
+  ];
+
+  // =========================================================================
+  // 2. SYNTHESIZED WEB AUDIO SOUNDSCAPE & INTERACTIVE SFX (ZERO EXTERNAL FILES)
+  // =========================================================================
+  class TiruppurSoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+      this.master = null;
+      this.waterGain = null;
+      this.loomGain = null;
+      this.padGain = null;
+      this.padOsc1 = null;
+      this.padOsc2 = null;
+      this.stepTimer = 0;
+      this.noteIndex = 0;
+      // Mohanam Raga (Pentatonic C D E G A) frequencies
+      this.mohanam = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    }
+
+    init() {
+      if (this.ctx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.0001;
+      this.master.connect(this.ctx.destination);
+
+      // 1) Continuous Noyyal River / Breeze Filtered Noise
+      const bufferSize = this.ctx.sampleRate * 2;
+      const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      noise.loop = true;
+
+      const waterFilter = this.ctx.createBiquadFilter();
+      waterFilter.type = 'bandpass';
+      waterFilter.frequency.value = 520;
+      waterFilter.Q.value = 1.4;
+
+      this.waterGain = this.ctx.createGain();
+      this.waterGain.gain.value = 0.08;
+
+      noise.connect(waterFilter);
+      waterFilter.connect(this.waterGain);
+      this.waterGain.connect(this.master);
+      noise.start();
+
+      // 2) Modern Smart City Warm Ambient Pad
+      this.padOsc1 = this.ctx.createOscillator();
+      this.padOsc2 = this.ctx.createOscillator();
+      this.padOsc1.type = 'sine';
+      this.padOsc2.type = 'triangle';
+      this.padOsc1.frequency.value = 130.81; // C3
+      this.padOsc2.frequency.value = 196.00; // G3
+
+      const padFilter = this.ctx.createBiquadFilter();
+      padFilter.type = 'lowpass';
+      padFilter.frequency.value = 420;
+
+      this.padGain = this.ctx.createGain();
+      this.padGain.gain.value = 0.001;
+
+      this.padOsc1.connect(padFilter);
+      this.padOsc2.connect(padFilter);
+      padFilter.connect(this.padGain);
+      this.padGain.connect(this.master);
+
+      this.padOsc1.start();
+      this.padOsc2.start();
+    }
+
+    toggle() {
+      this.init();
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      this.enabled = !this.enabled;
+      const now = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setTargetAtTime(this.enabled ? 0.55 : 0.0001, now, 0.12);
+      if (this.enabled) {
+        this.playChime(523.25, 0.12);
+      }
+      return this.enabled;
+    }
+
+    ensureStartedByGesture() {
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    }
+
+    playDetent(t) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = t < 0.35 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(320 + t * 540, now);
+      osc.frequency.exponentialRampToValueAtTime(160 + t * 320, now + 0.035);
+
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    }
+
+    playChime(freq = 523.25, vol = 0.14) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.58);
+    }
+
+    playBirdChirp() {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      const base = 1850 + Math.random() * 650;
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.28, now + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.92, now + 0.13);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.15);
+
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    playLoomPulse(intensity) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(68, now + 0.045);
+
+      gain.gain.setValueAtTime(0.035 * intensity, now);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.05);
+
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    update(dt, t) {
+      if (!this.enabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+
+      // Water is prominent in 1926 (natural Noyyal) and 2009-2026 (ZLD water recycling)
+      const waterLevel = 0.09 * (1 - t * 0.45) + (t > 0.78 ? 0.05 : 0);
+      this.waterGain.gain.setTargetAtTime(waterLevel, now, 0.15);
+
+      // Modern ambient synth pad rises in the 2000s-2026 era
+      const padLevel = Math.max(0, (t - 0.65) / 0.35) * 0.09;
+      this.padGain.gain.setTargetAtTime(padLevel, now, 0.2);
+
+      // Rhythmic events every ~0.26s
+      this.stepTimer += dt;
+      if (this.stepTimer >= 0.26) {
+        this.stepTimer = 0;
+        this.noteIndex = (this.noteIndex + 1) % 16;
+
+        // 1926-1938: Occasional bird chirps
+        if (t < 0.36 && Math.random() < 0.22) {
+          this.playBirdChirp();
+        }
+
+        // 1937-1995: Rhythmic knitting machine clack
+        if (t >= 0.11 && t <= 0.85 && (this.noteIndex % 2 === 0)) {
+          const loomStrength = Math.sin(Math.min(1, (t - 0.1) / 0.75) * Math.PI);
+          this.playLoomPulse(loomStrength);
+        }
+
+        // 1975-2026: Gentle Mohanam raga plucked notes
+        if (t >= 0.48 && (this.noteIndex % 4 === 0 || (t > 0.85 && this.noteIndex % 2 === 0))) {
+          const note = this.mohanam[(this.noteIndex + Math.floor(t * 7)) % this.mohanam.length];
+          this.playChime(note, 0.045);
+        }
+      }
+    }
+  }
+
+  const sound = new TiruppurSoundEngine();
+  const audioToggleBtn = document.getElementById('audioToggle');
+  const audioLabelEl = document.getElementById('audioLabel');
+
+  audioToggleBtn.addEventListener('click', () => {
+    const on = sound.toggle();
+    audioToggleBtn.classList.toggle('active', on);
+    audioToggleBtn.setAttribute('aria-pressed', String(on));
+    audioLabelEl.textContent = on ? 'Soundscape On' : 'Enable Soundscape';
+  });
+
+  // =========================================================================
+  // 3. SLIDER DRAG, CLICK, KEYBOARD & MILESTONE BUTTON INTERACTIONS
+  // =========================================================================
+  function setTargetFromClientX(clientX) {
+    const rect = track.getBoundingClientRect();
+    const knobW = knob.offsetWidth || 68;
+    const usable = Math.max(1, rect.width - knobW - 12);
+    const relX = clientX - rect.left - 6 - knobW / 2;
+    targetT = Math.max(0, Math.min(1, relX / usable));
+  }
+
+  track.addEventListener('pointerdown', (e) => {
+    sound.ensureStartedByGesture();
+    isDragging = true;
+    track.setPointerCapture(e.pointerId);
+    setTargetFromClientX(e.clientX);
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    setTargetFromClientX(e.clientX);
+  });
+
+  const endDrag = () => { isDragging = false; };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+
+  // Also allow dragging directly on the pixel-art canvas viewport
+  let canvasDragging = false;
+  viewportWrap.addEventListener('pointerdown', (e) => {
+    sound.ensureStartedByGesture();
+    canvasDragging = true;
+    viewportWrap.setPointerCapture(e.pointerId);
+    setTargetFromClientX(e.clientX);
+  });
+  viewportWrap.addEventListener('pointermove', (e) => {
+    if (!canvasDragging) return;
+    setTargetFromClientX(e.clientX);
+  });
+  viewportWrap.addEventListener('pointerup', () => { canvasDragging = false; });
+  viewportWrap.addEventListener('pointercancel', () => { canvasDragging = false; });
+
+  // Keyboard support
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      targetT = Math.min(1, targetT + 0.05);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      targetT = Math.max(0, targetT - 0.05);
+    }
+  });
+
+  // Milestone quick-jump buttons
+  milestoneBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      sound.ensureStartedByGesture();
+      targetT = parseFloat(btn.dataset.t);
+      sound.playChime(sound.mohanam[idx % sound.mohanam.length], 0.13);
+    });
+  });
+
+  // =========================================================================
+  // 4. 60FPS PIXEL-ART MORPHING CANVAS SCENE (1926 → 2026)
+  // =========================================================================
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  // Low-res virtual pixel grid for crisp nearest-neighbour pixel art
+  const VW = 320;
+  const VH = 144;
+  canvas.width = VW;
+  canvas.height = VH;
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function mixColor(c1, c2, t) {
+    const r = Math.round(lerp(c1[0], c2[0], t));
+    const g = Math.round(lerp(c1[1], c2[1], t));
+    const b = Math.round(lerp(c1[2], c2[2], t));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // Pre-seed stars & particles
+  const stars = Array.from({ length: 28 }, (_, i) => ({
+    x: (i * 47 + 19) % VW,
+    y: (i * 23 + 7) % 52,
+    phase: i * 0.7
+  }));
+
+  const sparks = Array.from({ length: 18 }, (_, i) => ({
+    x: 40 + ((i * 39) % 240),
+    y: 25 + ((i * 19) % 45),
+    phase: i * 1.1
+  }));
+
+  function pxRect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function drawScene(t, timeSec) {
+    ctx.imageSmoothingEnabled = false;
+
+    // --- SKY GRADIENT MORPH (Warm Morning 1926 -> Golden Noon 1980s -> Indigo Smart City Dusk 2026) ---
+    const duskT = smoothstep(0.68, 1.0, t);
+    const top1926 = [110, 185, 235];
+    const bot1926 = [247, 232, 196];
+    const top2026 = [15, 23, 48];
+    const bot2026 = [62, 54, 102];
+
+    const bands = 12;
+    for (let i = 0; i < bands; i++) {
+      const bt = i / (bands - 1);
+      const cStart = mixColor(top1926, top2026, duskT);
+      const cEnd = mixColor(bot1926, bot2026, duskT);
+      // Blend vertically across bands
+      const r = Math.round(lerp(lerp(top1926[0], top2026[0], duskT), lerp(bot1926[0], bot2026[0], duskT), bt));
+      const g = Math.round(lerp(lerp(top1926[1], top2026[1], duskT), lerp(bot1926[1], bot2026[1], duskT), bt));
+      const b = Math.round(lerp(lerp(top1926[2], top2026[2], duskT), lerp(bot1926[2], bot2026[2], duskT), bt));
+      pxRect(0, (VH * 0.68 / bands) * i, VW, Math.ceil(VH * 0.68 / bands) + 1, `rgb(${r},${g},${b})`);
+    }
+
+    // Stars in 2026 Dusk
+    if (duskT > 0.1) {
+      stars.forEach(s => {
+        const alpha = duskT * (0.45 + 0.55 * Math.sin(timeSec * 3 + s.phase));
+        ctx.fillStyle = `rgba(255, 250, 220, ${alpha.toFixed(2)})`;
+        ctx.fillRect(s.x, s.y, 1, 1);
+      });
+    }
+
+    // Sun / Crescent Moon
+    const sunX = lerp(52, 268, t);
+    const sunY = lerp(34, 26, Math.sin(t * Math.PI));
+    if (duskT < 0.75) {
+      pxRect(sunX - 7, sunY - 7, 14, 14, 'rgba(253, 224, 71, 0.28)');
+      pxRect(sunX - 5, sunY - 5, 10, 10, '#fde047');
+    } else {
+      pxRect(sunX - 4, sunY - 4, 8, 8, '#fef9c3');
+      pxRect(sunX - 2, sunY - 5, 6, 6, mixColor(top1926, top2026, duskT));
+    }
+
+    // --- DISTANT KONGU HILLS & WIND TURBINES (2000s+) ---
+    const hillColor = mixColor([124, 152, 112], [26, 38, 64], duskT);
+    for (let x = 0; x < VW; x += 4) {
+      const h = Math.sin(x * 0.022) * 8 + Math.cos(x * 0.05) * 4 + 14;
+      pxRect(x, 86 - h, 4, h + 12, hillColor);
+    }
+
+    // Wind turbines on Kongu ridge (appear after t > 0.68)
+    const windAlpha = smoothstep(0.68, 0.88, t);
+    if (windAlpha > 0.05) {
+      [42, 74, 245, 282].forEach((wx, idx) => {
+        const wy = 74;
+        ctx.fillStyle = `rgba(226, 232, 240, ${windAlpha})`;
+        ctx.fillRect(wx, wy - 16, 1, 16);
+        const angle = timeSec * 2.5 + idx;
+        for (let b = 0; b < 3; b++) {
+          const a = angle + (b * Math.PI * 2) / 3;
+          ctx.fillRect(wx + Math.cos(a) * 5, wy - 16 + Math.sin(a) * 5, 2, 2);
+        }
+      });
+    }
+
+    // --- ERA 1 (1926): AGRARIAN COTTON FARMS & 1921 COTTON MARKET ---
+    const farmFade = 1 - smoothstep(0.32, 0.62, t);
+    if (farmFade > 0.02) {
+      // Green & white cotton bushes on left field
+      for (let fx = 10; fx < 115; fx += 12) {
+        const by = 86 + ((fx * 7) % 6);
+        pxRect(fx, by, 8, 5, '#3f7d3a');
+        pxRect(fx + 2, by - 1, 2, 2, '#ffffff');
+        pxRect(fx + 5, by + 1, 2, 2, '#ffffff');
+      }
+
+      // 1921 Cotton Market Tiled Shed
+      pxRect(126, 74, 46, 16, '#e7d7be');
+      pxRect(123, 70, 52, 5, '#b45309'); // Terracotta roof
+      pxRect(134, 80, 8, 10, '#78350f');
+      pxRect(150, 80, 12, 6, '#92400e');
+      // White cotton bales stacked outside
+      pxRect(175, 84, 7, 6, '#f8fafc');
+      pxRect(183, 84, 7, 6, '#f1f5f9');
+      pxRect(179, 79, 7, 5, '#ffffff');
+
+      // Animated Bullock Cart carrying cotton bales
+      const cartX = ((timeSec * 9) % 130) + 12;
+      pxRect(cartX, 85, 14, 5, '#92400e');
+      pxRect(cartX + 2, 81, 10, 4, '#ffffff'); // Cotton load
+      pxRect(cartX + 2, 89, 4, 4, '#451a03'); // Wheel
+      pxRect(cartX + 10, 89, 4, 4, '#451a03'); // Wheel
+      pxRect(cartX + 16, 86, 6, 4, '#d6d3d1'); // Bullock
+    }
+
+    // --- ERA 2 (1932–1937): TIRUPPUR KUMARAN FLAG & FIRST HOSIERY SHED ---
+    const era2Show = smoothstep(0.08, 0.16, t) * (1 - smoothstep(0.55, 0.72, t));
+    if (era2Show > 0.05) {
+      // Tricolour Flag Monument (1932 Kumaran)
+      pxRect(96, 66, 2, 24, '#cbd5e1');
+      const wave = Math.round(Math.sin(timeSec * 6));
+      pxRect(98, 66 + wave, 11, 2, '#f97316');
+      pxRect(98, 68 + wave, 11, 2, '#ffffff');
+      pxRect(98, 70 + wave, 11, 2, '#16a34a');
+
+      // 1937 Baby Knitting Industries Shed + Drying White Banians
+      pxRect(196, 73, 44, 17, '#f5ebe0');
+      pxRect(194, 69, 48, 4, '#9a3412');
+      // Clothesline with bright white banians
+      pxRect(244, 76, 1, 14, '#78350f');
+      pxRect(284, 76, 1, 14, '#78350f');
+      pxRect(244, 78, 40, 1, '#57534e');
+      for (let bx = 248; bx <= 276; bx += 7) {
+        const sway = Math.round(Math.sin(timeSec * 4 + bx));
+        pxRect(bx + sway, 79, 5, 6, '#ffffff');
+      }
+    }
+
+    // --- ERA 3 (1970s–1980s): BRICK KNITWEAR FACTORIES & COLOURFUL T-SHIRTS ---
+    const era3Show = smoothstep(0.35, 0.52, t) * (1 - smoothstep(0.84, 0.96, t));
+    if (era3Show > 0.05) {
+      // Brick Factory Workshops
+      pxRect(28, 64, 54, 26, '#b91c1c');
+      pxRect(26, 61, 58, 3, '#475569');
+      // Factory windows
+      for (let wx = 34; wx <= 72; wx += 12) {
+        pxRect(wx, 69, 6, 5, '#fef08a');
+      }
+
+      // Colourful Export T-Shirts fluttering on lines
+      const teeColors = ['#ef4444', '#eab308', '#3b82f6', '#10b981', '#ec4899', '#f97316'];
+      pxRect(90, 75, 76, 1, '#64748b');
+      teeColors.forEach((col, i) => {
+        const tx = 94 + i * 12;
+        const sway = Math.round(Math.sin(timeSec * 5 + i));
+        pxRect(tx + sway, 76, 7, 6, col);
+        pxRect(tx - 1 + sway, 76, 9, 2, col); // Sleeves
+      });
+
+      // Export Container Truck
+      const truckX = 185 + Math.sin(timeSec * 1.4) * 8;
+      pxRect(truckX, 77, 26, 11, '#2563eb');
+      pxRect(truckX + 26, 80, 9, 8, '#f8fafc');
+      pxRect(truckX + 4, 88, 4, 4, '#0f172a');
+      pxRect(truckX + 20, 88, 4, 4, '#0f172a');
+      pxRect(truckX + 29, 88, 4, 4, '#0f172a');
+    }
+
+    // --- ERA 4 & 5 (2008–2026): ZLD WATER RECYCLING PLANT & SMART CITY SKYLINE ---
+    const modernT = smoothstep(0.66, 0.94, t);
+    if (modernT > 0.03) {
+      const rise = (1 - modernT) * 28;
+
+      // Smart City Glass Towers & Redevelopment Hub (Left & Center)
+      const buildings = [
+        { x: 16, w: 22, h: 36, c: '#1e293b', win: '#38bdf8' },
+        { x: 42, w: 28, h: 46, c: '#0f172a', win: '#fbbf24' },
+        { x: 74, w: 24, h: 32, c: '#1e293b', win: '#34d399' },
+        { x: 112, w: 34, h: 42, c: '#172554', win: '#60a5fa' },
+        { x: 150, w: 26, h: 34, c: '#1e293b', win: '#f59e0b' }
+      ];
+
+      buildings.forEach((b, bi) => {
+        const by = 90 - b.h + rise;
+        pxRect(b.x, by, b.w, b.h, b.c);
+        // Illuminated LED windows
+        for (let wy = by + 4; wy < 86; wy += 6) {
+          for (let wx = b.x + 3; wx < b.x + b.w - 4; wx += 5) {
+            if ((wx + wy + bi) % 3 !== 0) {
+              pxRect(wx, wy, 2, 3, b.win);
+            }
+          }
+        }
+      });
+
+      // Zero Liquid Discharge (ZLD) Eco Water-Recycling Tanks (Right)
+      const zy = 74 + rise;
+      pxRect(194, zy, 22, 16, '#cbd5e1');
+      pxRect(194, zy, 22, 3, '#10b981'); // Green eco rim
+      pxRect(222, zy + 2, 22, 14, '#e2e8f0');
+      pxRect(222, zy + 2, 22, 3, '#0ea5e9');
+      // Solar panels on ZLD roof
+      pxRect(250, zy + 5, 24, 11, '#334155');
+      pxRect(252, zy + 2, 20, 3, '#38bdf8');
+      // Purified water pipeline returning crystal water to Noyyal River
+      pxRect(232, 90, 3, 14, '#38bdf8');
+      const dropY = 92 + ((timeSec * 16) % 12);
+      pxRect(232, dropY, 3, 2, '#e0f2fe');
+    }
+
+    // --- GROUND BANK & JAMMANAI GANDHI BRIDGE ---
+    const groundCol = mixColor([168, 134, 88], [30, 41, 59], duskT);
+    pxRect(0, 90, VW, 12, groundCol);
+
+    // Bridge over Noyyal River (Stone 1929 -> Illuminated Modern Bridge 2026)
+    const bridgeCol = mixColor([180, 142, 102], [148, 163, 184], duskT);
+    pxRect(118, 95, 84, 5, bridgeCol);
+    // Bridge arches
+    pxRect(126, 100, 6, 8, bridgeCol);
+    pxRect(156, 100, 6, 8, bridgeCol);
+    pxRect(186, 100, 6, 8, bridgeCol);
+    if (duskT > 0.35) {
+      // Bridge LED lights
+      for (let lx = 122; lx <= 198; lx += 12) {
+        pxRect(lx, 92, 2, 3, '#fbbf24');
+      }
+    }
+
+    // --- NOYYAL RIVER (Foreground Water Strip) ---
+    // Clean blue in 1926 -> slightly dyed in 1990s -> crystal ZLD-restored turquoise in 2026
+    const midDye = Math.sin(clamp((t - 0.55) / 0.35, 0, 1) * Math.PI);
+    const rWater = Math.round(lerp(36, 14, duskT) + midDye * 70);
+    const gWater = Math.round(lerp(156, 165, duskT) - midDye * 45);
+    const bWater = Math.round(lerp(214, 233, duskT));
+    pxRect(0, 102, VW, VH - 102, `rgb(${rWater},${gWater},${bWater})`);
+
+    // Animated water ripples
+    for (let ry = 106; ry < VH; ry += 7) {
+      for (let rx = 8; rx < VW; rx += 26) {
+        const shift = Math.sin(timeSec * 2.5 + ry + rx * 0.1) * 5;
+        pxRect(rx + shift, ry, 9, 1, 'rgba(255,255,255,0.38)');
+      }
+    }
+
+    // --- CELEBRATORY SPARKS AT 2026 (HANABI TOUCH) ---
+    if (t > 0.92) {
+      const sparkAlpha = (t - 0.92) / 0.08;
+      sparks.forEach((sp, i) => {
+        const pulse = Math.sin(timeSec * 4 + sp.phase);
+        if (pulse > 0) {
+          const colors = ['#fbbf24', '#34d399', '#38bdf8', '#f472b6'];
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.globalAlpha = sparkAlpha * pulse;
+          ctx.fillRect(sp.x, sp.y, 2, 2);
+          ctx.fillRect(sp.x - 2, sp.y, 1, 1);
+          ctx.fillRect(sp.x + 3, sp.y, 1, 1);
+          ctx.fillRect(sp.x, sp.y - 2, 1, 1);
+          ctx.fillRect(sp.x, sp.y + 3, 1, 1);
+          ctx.globalAlpha = 1;
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // 5. MAIN 60FPS ANIMATION LOOP & UI SYNCHRONIZATION
+  // =========================================================================
+  let lastFrame = performance.now();
+
+  function updateUI(t) {
+    const year = Math.round(1926 + t * 100);
+    knobYearEl.textContent = year;
+    hudYearEl.textContent = year;
+    hudProgress.textContent = `${Math.round(t * 100)}% Century Progress`;
+    track.setAttribute('aria-valuenow', String(year));
+
+    // Position knob & fill bar
+    const trackW = track.clientWidth;
+    const knobW = knob.offsetWidth || 68;
+    const maxOffset = Math.max(0, trackW - knobW - 12);
+    const xOffset = t * maxOffset;
+    knob.style.transform = `translate3d(${xOffset}px, 0, 0)`;
+    fill.style.width = `${xOffset + knobW}px`;
+
+    // Update Era HUD text
+    const era = ERAS.find(e => t <= e.maxT) || ERAS[ERAS.length - 1];
+    hudEraEl.textContent = era.title;
+    hudMetricLabel.textContent = era.label;
+    hudMetricVal.textContent = era.val;
+
+    // Shift page theme smoothly into Smart City Dusk past 1995 (t > 0.70)
+    document.body.classList.toggle('night-mode', t > 0.70);
+
+    // Highlight closest milestone button
+    let closestIdx = 0;
+    let bestDist = 99;
+    milestoneBtns.forEach((btn, idx) => {
+      const d = Math.abs(t - parseFloat(btn.dataset.t));
+      if (d < bestDist) {
+        bestDist = d;
+        closestIdx = idx;
+      }
+    });
+    milestoneBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === closestIdx));
+
+    // Tactile detent clicks every 5 years
+    const bucket = Math.floor(t * 20);
+    if (bucket !== lastDetentBucket) {
+      lastDetentBucket = bucket;
+      sound.playDetent(t);
+    }
+  }
+
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    // Spring physics toward targetT
+    const stiffness = isDragging ? 260 : 120;
+    const damping = isDragging ? 26 : 18;
+    const force = (targetT - currentT) * stiffness;
+    velocityT = (velocityT + force * dt) * Math.exp(-damping * dt);
+    currentT = clamp(currentT + velocityT * dt, 0, 1);
+
+    if (Math.abs(targetT - currentT) < 0.0005 && Math.abs(velocityT) < 0.0005) {
+      currentT = targetT;
+      velocityT = 0;
+    }
+
+    updateUI(currentT);
+    drawScene(currentT, now / 1000);
+    sound.update(dt, currentT);
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', () => updateUI(currentT));
+  window.onload = () => {
+    updateUI(0);
+    requestAnimationFrame(animate);
+  };
+})();
+</script>
+</body>
+</html>
+```
