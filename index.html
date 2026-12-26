@@ -546,6 +546,13 @@
   .sources { margin-top: 18px; font-size: 12px; color: var(--text-muted); }
   .sources a { color: var(--accent); }
   .sources ul { padding-left: 18px; margin-top: 6px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 700 13px inherit; font-family: inherit; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [role="tabpanel"][hidden] { display: none; }
+  .item { display: block; margin-bottom: 12px; }
+  .item-date { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+  .item a { color: var(--accent); font-size: 0.82rem; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -564,6 +571,8 @@
     </button>
   </header>
 
+<nav class="tabs" role="tablist" aria-label="Page sections"><button type="button" class="tab" role="tab" id="tab-journey" aria-controls="panel-journey" aria-selected="true">Century Journey</button><button type="button" class="tab" role="tab" id="tab-now" aria-controls="panel-now" aria-selected="false">Tiruppur Now</button><button type="button" class="tab" role="tab" id="tab-issues" aria-controls="panel-issues" aria-selected="false">Issues</button><button type="button" class="tab" role="tab" id="tab-headlines" aria-controls="panel-headlines" aria-selected="false">Headlines</button></nav>
+<div role="tabpanel" id="panel-journey" aria-labelledby="tab-journey">
   <!-- Main Interactive Pixel-Art Time Stage -->
   <section class="stage-card" aria-label="Interactive Century Timeline">
     <div class="viewport-wrap" id="viewportWrap">
@@ -700,6 +709,8 @@
     </article>
   </section>
 
+</div>
+<div role="tabpanel" id="panel-now" aria-labelledby="tab-now" hidden>
   <!-- Latest update -->
   <h2 class="section-title">🆕 Tiruppur Now</h2>
   <p class="now-note">Updated 27 December 2026</p>
@@ -712,6 +723,27 @@
 <article class="story-card now-card"><h3>🏛️ Civic and political</h3><ul><li>60-ward Municipal Corporation (since 2008). The next council election is due in 2027.</li><li>2026 Assembly election: V. Sathyabama (TVK) won Tiruppur North.</li><li>S. Balamurugan (TVK) won Tiruppur South.</li></ul></article>
   </section>
   <details class="sources"><summary>Sources for this update</summary><ul><li><a href="https://covaimail.com/tiruppurs-textile-and-apparel-exports-reached-rs-46000-crore-during-2025-26-subramanian-president-tea-during-the-36th-agm/" target="_blank" rel="noopener">Covai Mail: TEA annual general meeting, Sept 2026</a></li><li><a href="https://www.screenprintindia.com/tiruppur-apparel-exports-46000-crore-fy26/" target="_blank" rel="noopener">Screen Print India: FY26 exports and SAMARTH training</a></li><li><a href="https://rubixds.com/assets/uploads/attachment/efeed-rubix-sectoral-insights-tiruppur-cluster-november2026.pdf" target="_blank" rel="noopener">Rubix: Tiruppur cluster report, Nov 2026</a></li><li><a href="https://www.business-standard.com/economy/news/tiruppur-how-a-small-cluster-turned-into-a-textile-export-powerhouse-126091400658_1.html" target="_blank" rel="noopener">Business Standard: Tiruppur cluster, Sept 2026</a></li><li><a href="https://www.business-standard.com/india-news/from-us-to-new-zealand-india-s-major-trade-agreements-and-what-they-offer-126121500520_1.html" target="_blank" rel="noopener">Business Standard: India’s trade agreements, Dec 2026</a></li><li><a href="https://www.indiatvnews.com/news/world/india-eu-fta-signed-in-brussels-as-pm-modi-seals-landmark-mother-of-all-deals-with-european-bloc-2026-12-16-1062065" target="_blank" rel="noopener">India TV: India–EU agreement signed</a></li><li><a href="https://fashionunited.in/news/business/us-india-interim-trade-agreement-to-boost-fashion-apparel-and-luxury-exports/2026121557330" target="_blank" rel="noopener">FashionUnited: India–US interim deal</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_City_Municipal_Corporation" target="_blank" rel="noopener">Wikipedia: Tiruppur Corporation</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_North_Assembly_constituency" target="_blank" rel="noopener">Wikipedia: Tiruppur North constituency</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_South_Assembly_constituency" target="_blank" rel="noopener">Wikipedia: Tiruppur South constituency</a></li></ul></details>
+
+</div>
+<div role="tabpanel" id="panel-issues" aria-labelledby="tab-issues" hidden>
+<h2 class="section-title">⚠️ Issues</h2>
+<p class="now-note">Local concerns reported recently. Checked 27 December 2026.</p>
+<article class="story-card item"><div class="item-date">Reported 22 December 2026</div><h3>🗑️ Garbage disposal</h3><p>The city produces about 500 tonnes of waste a day, mostly unsegregated, and much of it goes to quarry pits. A High Court order bars dumping at Mudalipalayam and requires removal of waste there; the report says this has not been done. Residents at Ammapalayam are also protesting. The acting mayor has said a full solution could take another year.</p><p><a href="https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/municipal-administration-s-functioning-garbage--people-boil-over-garbage-issue/4410176" target="_blank" rel="noopener">Dinamalar (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">Reported 26 December 2026</div><h3>🧶 Rising yarn prices</h3><p>A textile manufacturers’ federation in Tiruppur and Coimbatore districts says yarn prices are up about 20–25%. Its members decided to cut production by up to 50%, and unsold cloth is piling up in power-loom units around Palladam.</p><p><a href="https://www.dailythanthi.com/news/tamilnadu/textile-industry-falters-due-to-rising-yarn-prices-production-cut-by-50-percent" target="_blank" rel="noopener">Daily Thanthi (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">Reported 28 October 2026</div><h3>🌊 Foam and pollution in the Noyyal</h3><p>After inspecting a Tiruppur effluent plant, the state Environment Minister said river foam can come from sewage, soap, shampoo and falling water. PMK leader Anbumani Ramadoss disputed this and pointed to waste discharge, including from dyeing units.</p><p><a href="https://www.thenewsminute.com/tamil-nadu/river-foaming-in-tamil-nadu-tvk-minister-blames-soap-and-shampoo" target="_blank" rel="noopener">The News Minute ↗</a></p></article>
+<article class="story-card item"><div class="item-date">Reported 17 December 2026</div><h3>⛏️ Illegal soil digging</h3><p>Over 40 loads of soil were dug out of a cemetery in the corporation’s 16th ward, breaking coffins and exposing remains. Police registered a case and are investigating.</p><p><a href="https://tamil.oneindia.com/news/tiruppur/broken-coffins-exposed-skeletons-in-tiruppur-cemetery-who-stole-40-loads-of-soil-854041.html" target="_blank" rel="noopener">Oneindia Tamil ↗</a></p></article>
+</div>
+<div role="tabpanel" id="panel-headlines" aria-labelledby="tab-headlines" hidden>
+<h2 class="section-title">📰 Headlines</h2>
+<p class="now-note">Selected headlines as of 27 December 2026. This list does not update automatically.</p>
+<article class="story-card item"><div class="item-date">26 December 2026</div><h3>Textile makers to cut output over yarn costs</h3><p>Federation members plan production cuts of up to half.</p><p><a href="https://www.dailythanthi.com/news/tamilnadu/textile-industry-falters-due-to-rising-yarn-prices-production-cut-by-50-percent" target="_blank" rel="noopener">Daily Thanthi (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">23 December 2026</div><h3>Sabarimala special train via Tiruppur</h3><p>A Guntur–Kottayam special runs through Salem, Erode and Tiruppur.</p><p><a href="https://www.dailythanthi.com/news/tamilnadu/sabarimala-special-special-train-between-guntur-and-kottayam-via-salem-erode-and-tiruppur" target="_blank" rel="noopener">Daily Thanthi (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">22 December 2026</div><h3>Garbage problem still unresolved</h3><p>Residents remain unhappy as Pongal nears.</p><p><a href="https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/municipal-administration-s-functioning-garbage--people-boil-over-garbage-issue/4410176" target="_blank" rel="noopener">Dinamalar (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">17 December 2026</div><h3>Temple prepares 1.08 lakh laddus</h3><p>Veeraraghava Perumal temple readies for Vaikunta Ekadasi.</p><p><a href="https://www.dailythanthi.com/news/tamilnadu/preparations-in-full-swing-at-the-veeraraghava-perumal-temple-in-tirupur-to-make-108-lakh-laddus-for-vaikuntha-ekadashi" target="_blank" rel="noopener">Daily Thanthi (Tamil) ↗</a></p></article>
+<article class="story-card item"><div class="item-date">17 December 2026</div><h3>Cemetery damaged by soil theft</h3><p>Police are investigating the digging in the 16th ward.</p><p><a href="https://tamil.oneindia.com/news/tiruppur/broken-coffins-exposed-skeletons-in-tiruppur-cemetery-who-stole-40-loads-of-soil-854041.html" target="_blank" rel="noopener">Oneindia Tamil ↗</a></p></article>
+<article class="story-card item"><div class="item-date">16 December 2026</div><h3>India and EU sign free trade agreement</h3><p>The EU is a major market for Tiruppur. The deal still needs ratification.</p><p><a href="https://www.indiatvnews.com/news/world/india-eu-fta-signed-in-brussels-as-pm-modi-seals-landmark-mother-of-all-deals-with-european-bloc-2026-12-16-1062065" target="_blank" rel="noopener">India TV ↗</a></p></article>
+<article class="story-card item"><div class="item-date">14 December 2026</div><h3>India–US interim trade deal nears signing</h3><p>Talks reached a substantial conclusion; it is not yet signed.</p><p><a href="https://fashionunited.in/news/business/us-india-interim-trade-agreement-to-boost-fashion-apparel-and-luxury-exports/2026121557330" target="_blank" rel="noopener">FashionUnited ↗</a></p></article>
+</div>
 
   <footer>
     Interactive Visual History & Synthesized Soundscape • Tiruppur Centenary Experience (1926 – 2026)
@@ -1394,6 +1426,25 @@
     updateUI(0);
     requestAnimationFrame(animate);
   };
+})();
+</script>
+<script>
+(() => {
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  function show(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    window.dispatchEvent(new Event('resize'));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    show(t);
+    history.replaceState(null, '', '#' + t.id.slice(4));
+  }));
+  const start = document.getElementById('tab-' + location.hash.slice(1));
+  if (start) show(start);
 })();
 </script>
 </body>
