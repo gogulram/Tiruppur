@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -535,6 +534,18 @@
     font-size: 12px;
     color: var(--text-muted);
   }
+
+  .now-note { color: var(--text-muted); font-size: 0.85rem; margin: -6px 0 14px; }
+  .now-card { display: block; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 78px; gap: 8px; align-items: center; font-size: 12px; margin-top: 9px; }
+  .bar { height: 10px; border-radius: 99px; background: var(--surface-muted); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .bar-row b { text-align: right; }
+  .now-card ul { padding-left: 18px; font-size: 0.88rem; color: var(--text-muted); margin-top: 8px; }
+  .now-card li { margin-top: 7px; }
+  .sources { margin-top: 18px; font-size: 12px; color: var(--text-muted); }
+  .sources a { color: var(--accent); }
+  .sources ul { padding-left: 18px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -616,7 +627,7 @@
       <button class="ms-btn" data-t="1.00" type="button">
         <div class="ms-yr">2026 Today</div>
         <div class="ms-title">Smart City & Dollar City</div>
-        <div class="ms-desc">~₹46,000 Cr exports, 1M+ workers, Smart City ICCC & Noyyal riverfront.</div>
+        <div class="ms-desc">~₹46,000 Cr exports, 8–10 lakh workers, Smart City ICCC & Noyyal riverfront.</div>
       </button>
     </div>
   </section>
@@ -642,7 +653,7 @@
       <div class="stat-tag">Workforce & Cluster</div>
       <div class="stat-then"><span>100 Years Ago</span>Agrarian Thottam Farmers & Local Ginning Hands</div>
       <div class="stat-arrow">↓</div>
-      <div class="stat-now"><span>Today (2026)</span>1+ Million Workers across ~20,000 MSME Units</div>
+      <div class="stat-now"><span>Today (2026)</span>About 8–10 Lakh Workers across 20,000+ Units</div>
     </div>
 
     <div class="stat-card">
@@ -684,10 +695,23 @@
       <div class="story-icon">🌆</div>
       <div>
         <h3>4. Smart City & Global Apparel Powerhouse (2026)</h3>
-        <p>Contributing <strong>55%–60% of India's knitwear exports</strong>, Tiruppur now features Smart City command centres, redeveloped bus terminals, Noyyal riverfront parks, worker hostels, and clean wind energy—marching toward a ₹1 lakh crore export vision.</p>
+        <p>Contributing <strong>about 55% of India's knitwear exports</strong>, Tiruppur now features Smart City command centres, redeveloped bus terminals, Noyyal riverfront parks, worker hostels, and clean wind energy—marching toward a ₹1 lakh crore export vision.</p>
       </div>
     </article>
   </section>
+
+  <!-- Latest update -->
+  <h2 class="section-title">🆕 Tiruppur Now</h2>
+  <p class="now-note">Updated 27 December 2026</p>
+  <section class="story-grid">
+    <article class="story-card now-card"><h3>📈 Exports by financial year</h3><div class="bar-row"><span>2022–23</span><div class="bar"><i style="width:66.7%"></i></div><b>₹30,690 Cr</b></div><div class="bar-row"><span>2023–24</span><div class="bar"><i style="width:74.7%"></i></div><b>₹34,350 Cr</b></div><div class="bar-row"><span>2024–25</span><div class="bar"><i style="width:97.3%"></i></div><b>₹44,750 Cr</b></div><div class="bar-row"><span>2025–26</span><div class="bar"><i style="width:100.0%"></i></div><b>₹46,000 Cr</b></div><ul><li>2025–26 was the highest on record, about 3% above 2024–25.</li><li>Tiruppur ships about 55% of India’s knitwear exports.</li><li>Target: ₹1 lakh crore a year by 2030.</li></ul></article>
+<article class="story-card now-card"><h3>🌍 Where the exports go (2025–26)</h3><div class="bar-row"><span>EU</span><div class="bar"><i style="width:35.0%"></i></div><b>35%</b></div><div class="bar-row"><span>USA</span><div class="bar"><i style="width:35.0%"></i></div><b>35%</b></div><div class="bar-row"><span>Mid-East + Canada</span><div class="bar"><i style="width:10.0%"></i></div><b>10%</b></div><div class="bar-row"><span>Others</span><div class="bar"><i style="width:20.0%"></i></div><b>20%</b></div><ul><li>Buyers in more than 50 countries.</li></ul></article>
+<article class="story-card now-card"><h3>🤝 Trade deals in 2026</h3><ul><li><b>UK:</b> trade agreement in force since July 2026.</li><li><b>European Union:</b> signed in Brussels on 16 December 2026. Not yet in force; ratification is expected in 2027.</li><li><b>USA:</b> interim deal substantially concluded on 14 December 2026. Not yet signed.</li></ul></article>
+<article class="story-card now-card"><h3>👷 People and units</h3><ul><li>About 6 lakh direct and 2 lakh indirect workers by one estimate; others put the total near 10 lakh.</li><li>Women make up roughly 65–75% of the workforce (estimates differ).</li><li>Around 2,500 exporters.</li><li>19,050 youth trained under the SAMARTH scheme, 95% of them women.</li></ul></article>
+<article class="story-card now-card"><h3>💧 Water treatment</h3><ul><li>18 common effluent treatment plants and 60 individual plants.</li><li>About 130 million litres of water recycled and reused each day.</li></ul></article>
+<article class="story-card now-card"><h3>🏛️ Civic and political</h3><ul><li>60-ward Municipal Corporation (since 2008). The next council election is due in 2027.</li><li>2026 Assembly election: V. Sathyabama (TVK) won Tiruppur North.</li><li>S. Balamurugan (TVK) won Tiruppur South.</li></ul></article>
+  </section>
+  <details class="sources"><summary>Sources for this update</summary><ul><li><a href="https://covaimail.com/tiruppurs-textile-and-apparel-exports-reached-rs-46000-crore-during-2025-26-subramanian-president-tea-during-the-36th-agm/" target="_blank" rel="noopener">Covai Mail: TEA annual general meeting, Sept 2026</a></li><li><a href="https://www.screenprintindia.com/tiruppur-apparel-exports-46000-crore-fy26/" target="_blank" rel="noopener">Screen Print India: FY26 exports and SAMARTH training</a></li><li><a href="https://rubixds.com/assets/uploads/attachment/efeed-rubix-sectoral-insights-tiruppur-cluster-november2026.pdf" target="_blank" rel="noopener">Rubix: Tiruppur cluster report, Nov 2026</a></li><li><a href="https://www.business-standard.com/economy/news/tiruppur-how-a-small-cluster-turned-into-a-textile-export-powerhouse-126091400658_1.html" target="_blank" rel="noopener">Business Standard: Tiruppur cluster, Sept 2026</a></li><li><a href="https://www.business-standard.com/india-news/from-us-to-new-zealand-india-s-major-trade-agreements-and-what-they-offer-126121500520_1.html" target="_blank" rel="noopener">Business Standard: India’s trade agreements, Dec 2026</a></li><li><a href="https://www.indiatvnews.com/news/world/india-eu-fta-signed-in-brussels-as-pm-modi-seals-landmark-mother-of-all-deals-with-european-bloc-2026-12-16-1062065" target="_blank" rel="noopener">India TV: India–EU agreement signed</a></li><li><a href="https://fashionunited.in/news/business/us-india-interim-trade-agreement-to-boost-fashion-apparel-and-luxury-exports/2026121557330" target="_blank" rel="noopener">FashionUnited: India–US interim deal</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_City_Municipal_Corporation" target="_blank" rel="noopener">Wikipedia: Tiruppur Corporation</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_North_Assembly_constituency" target="_blank" rel="noopener">Wikipedia: Tiruppur North constituency</a></li><li><a href="https://en.wikipedia.org/wiki/Tiruppur_South_Assembly_constituency" target="_blank" rel="noopener">Wikipedia: Tiruppur South constituency</a></li></ul></details>
 
   <footer>
     Interactive Visual History & Synthesized Soundscape • Tiruppur Centenary Experience (1926 – 2026)
@@ -722,7 +746,7 @@
     { maxT: 0.38, title: "Kumaran & First Knitting Mills", label: "Milestone", val: "1932 Freedom March & 1937 Banians" },
     { maxT: 0.74, title: "The T-Shirt & Export Boom", label: "Global Shift", val: "Dyed Knitwear Exports to Europe & US" },
     { maxT: 0.90, title: "District HQ & ZLD Green Turn", label: "Sustainability", val: "2009 District & 95%+ Water Recycled" },
-    { maxT: 1.01, title: "Smart City & Dollar City", label: "2026 Output", val: "~₹46,000 Cr Exports • 1M+ Workers" }
+    { maxT: 1.01, title: "Smart City & Dollar City", label: "2026 Output", val: "~₹46,000 Cr Exports • 8–10 Lakh Workers" }
   ];
 
   // =========================================================================
@@ -1374,4 +1398,3 @@
 </script>
 </body>
 </html>
-```
